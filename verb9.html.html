@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Verb Drills — Set 9 · Reflexive Verbs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #16332B; --bg-deep: #10241E; --card: #F3EFE4; --ink: #1C2A22;
+    --ink-soft: #56645B; --amber: #D4A24C; --amber-deep: #B8863A;
+    --sage: #7C9885; --rust: #B5654A;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; height:100%;
+    background: radial-gradient(circle at 20% 0%, #1C4136 0%, var(--bg) 45%, var(--bg-deep) 100%);
+    font-family:'Inter', system-ui, sans-serif; color: var(--card); overflow-x:hidden;
+  }
+  .wrap{ min-height:100%; display:flex; flex-direction:column; align-items:center; padding:28px 16px 40px; }
+  .header{ width:100%; max-width:460px; display:flex; flex-direction:column; gap:4px; margin-bottom:22px; }
+  .eyebrow-row{ display:flex; justify-content:space-between; align-items:baseline; }
+  h1{ font-family:'Fraunces', serif; font-weight:600; font-style:italic; font-size:26px; margin:0; color:#F6F2E7; }
+  .set-label{ font-size:12px; color:rgba(243,239,228,0.55); margin-top:2px; margin-bottom:2px; }
+  .reset-btn{ background:none; border:none; color:rgba(243,239,228,0.5); font-size:12px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; padding:4px; }
+  .reset-btn:hover{ color:rgba(243,239,228,0.85); }
+  .stats{ display:flex; gap:16px; font-size:13px; color:rgba(243,239,228,0.65); margin-top:2px; }
+  .stats b{ color:#F6F2E7; font-weight:600; }
+  .progress-track{ width:100%; max-width:460px; height:5px; border-radius:3px; background:rgba(243,239,228,0.12); overflow:hidden; margin-bottom:26px; }
+  .progress-fill{ height:100%; background:linear-gradient(90deg, var(--sage), var(--amber)); width:0%; transition:width 0.35s ease; }
+
+  .stage{ width:100%; max-width:460px; perspective:1600px; min-height:560px; }
+  .card{ position:relative; width:100%; height:560px; transform-style:preserve-3d; transition:transform 0.5s cubic-bezier(.4,.2,.2,1); cursor:pointer; }
+  .card.flipped{ transform: rotateY(180deg); }
+  .face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:10px;
+    background: var(--card); box-shadow: 0 18px 40px -14px rgba(0,0,0,0.55), 0 2px 0 rgba(0,0,0,0.06);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:28px 26px; text-align:center; overflow:hidden;
+  }
+  .face-back{ transform: rotateY(180deg); justify-content:flex-start; align-items:stretch; text-align:left; overflow-y:auto; padding:20px 22px; }
+  .face-back::-webkit-scrollbar{ width:5px; }
+  .face-back::-webkit-scrollbar-thumb{ background:rgba(28,42,34,0.18); border-radius:3px; }
+
+  .tag{
+    font-size:11px; letter-spacing:0.02em; color:var(--ink-soft);
+    background:rgba(124,152,133,0.16); border:1px solid rgba(124,152,133,0.35);
+    padding:3px 10px; border-radius:20px; margin-bottom:18px; align-self:center;
+  }
+  .de-word{ font-family:'Fraunces', serif; font-weight:600; font-size:40px; color:var(--ink); line-height:1.15; margin:0; }
+  .hint{ margin-top:16px; font-size:12px; color:var(--ink-soft); }
+
+  .back-header{ text-align:center; margin-bottom:12px; flex-shrink:0; }
+  .back-title{ font-family:'Fraunces', serif; font-weight:600; font-size:20px; color:var(--ink); margin:0; }
+  .back-title .eq{ color:var(--ink-soft); font-weight:400; margin:0 6px; }
+  .back-title .en-meaning{ font-family:'Inter', sans-serif; font-weight:600; font-size:15px; color:var(--amber-deep); }
+
+  .section-label{
+    font-size:11px; font-weight:600; color:#fff; background:var(--sage);
+    display:inline-block; padding:3px 9px; border-radius:5px; margin:10px 0 6px;
+  }
+  .section-label.q{ background: var(--rust); }
+  .section-label.perf{ background: var(--amber-deep); }
+
+  .conj-table{ width:100%; border-collapse:collapse; margin-bottom:4px; }
+  .conj-table tr{ border-bottom:1px solid rgba(28,42,34,0.08); }
+  .conj-table tr:last-child{ border-bottom:none; }
+  .conj-table td{ padding:3px 2px; font-size:13px; color:var(--ink); }
+  .conj-table td.pron{ color:var(--ink-soft); font-weight:600; width:38%; }
+  .conj-table td.form{ font-weight:500; }
+
+  .sentence{ font-size:13.5px; line-height:1.5; margin:0 0 5px; color:var(--ink); }
+  .sentence .de{ font-weight:600; }
+  .sentence .en{ color:var(--ink-soft); }
+  .perf-note{ font-size:12px; font-style:italic; color:var(--ink-soft); line-height:1.5; }
+
+  .rate-row{
+    width:100%; max-width:460px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:22px;
+    opacity:0; transform:translateY(6px); transition:opacity 0.25s ease, transform 0.25s ease; pointer-events:none;
+  }
+  .rate-row.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  .rate-btn{
+    border:none; border-radius:8px; padding:12px 4px; font-weight:600; font-size:13px; cursor:pointer; color:#1C2A22;
+    display:flex; flex-direction:column; gap:2px; align-items:center; transition:transform 0.12s ease, filter 0.12s ease;
+  }
+  .rate-btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+  .rate-btn:active{ transform:translateY(0); filter:brightness(0.95); }
+  .rate-btn small{ font-weight:500; font-size:10.5px; opacity:0.75; }
+  .rate-again{ background:#E3B2A0; } .rate-hard{ background:#EAD1A0; }
+  .rate-good{ background:#BFD8B8; } .rate-easy{ background:#9FCBB8; }
+
+  .flip-tip{ margin-top:18px; font-size:12.5px; color:rgba(243,239,228,0.45); text-align:center; }
+
+  .empty-state{
+    width:100%; max-width:460px; min-height:560px; border-radius:10px; background:rgba(243,239,228,0.06);
+    border:1px dashed rgba(243,239,228,0.25); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:30px; color:rgba(243,239,228,0.75);
+  }
+  .empty-state h2{ font-family:'Fraunces', serif; font-weight:600; font-size:22px; margin:0 0 8px; color:#F6F2E7; }
+  .empty-state p{ font-size:13.5px; line-height:1.5; color:rgba(243,239,228,0.6); margin:0; }
+  .empty-state button{
+    margin-top:18px; background:var(--amber); border:none; color:#1C2A22; font-weight:600; font-size:13.5px;
+    padding:10px 20px; border-radius:8px; cursor:pointer;
+  }
+
+  @media (max-width:460px){
+    .de-word{ font-size:32px; }
+    .card, .stage, .empty-state{ height:580px; min-height:580px; }
+  }
+</style>
+<style>
+.wrap{padding-top:64px !important}
+#homeBtn{position:fixed;top:12px;left:12px;z-index:10;font:600 13px system-ui,sans-serif;background:#F3EFE4;color:#1C2A22;border:1px solid #1C2A22;border-radius:8px;padding:9px 14px;text-decoration:none}
+#listBtn{position:fixed;top:12px;right:12px;z-index:30;font:600 13px system-ui,sans-serif;background:#F3EFE4;color:#1C2A22;border:1px solid #1C2A22;border-radius:8px;padding:9px 14px;cursor:pointer}
+#wordPanel{position:fixed;top:0;right:0;bottom:0;width:min(300px,85vw);overflow-y:auto;background:#F3EFE4;color:#1C2A22;box-shadow:-8px 0 30px rgba(0,0,0,.45);padding:60px 10px 20px;z-index:20;display:none;font-family:system-ui,sans-serif;text-align:left}
+#wordPanel.open{display:block}
+#wordPanel button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(28,42,34,.12);padding:9px 8px;cursor:pointer;color:#1C2A22;font:600 14px system-ui,sans-serif}
+#wordPanel button small{display:block;font-weight:400;font-size:12px;color:#56645B}
+#wordPanel button.current{background:#D4A24C}
+#wordPanel button.current small{color:#1C2A22}
+.plain-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:16px}
+.plain-nav button{font:600 14px system-ui,sans-serif;background:#F3EFE4;color:#1C2A22;border:1px solid #1C2A22;border-radius:10px;padding:10px 20px;cursor:pointer}
+.plain-nav button:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<a id="homeBtn" href="index.html">Home</a>
+<button id="listBtn" aria-expanded="false">All words</button>
+<nav id="wordPanel" aria-label="All words"></nav>
+
+<div class="wrap">
+  <div class="header">
+    <div class="eyebrow-row">
+      <h1>German Verb Drills</h1>
+    </div>
+    <div class="set-label">Set 9 · Reflexive Verbs</div>
+    </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="stage" id="stage">
+    <div class="card" id="card">
+      <div class="face face-front" id="faceFront"></div>
+      <div class="face face-back" id="faceBack"></div>
+    </div>
+  </div>
+
+  <div class="plain-nav">
+    <button id="btnPrev">Previous</button><span id="counter"></span><button id="btnNext">Next</button>
+  </div>
+
+  <div class="flip-tip" id="flipTip">Tap the card to reveal the meaning</div>
+</div>
+
+<script>
+const PRONOUNS = ["ich","du","er/sie/es","wir","ihr","sie/Sie"];
+
+// pres = full present-tense conjugation table (6 forms).
+// p1/p2 = example sentences (ich / du). q = a question. perf = one Perfekt sentence (not conjugated).
+const VERBS = [
+{id:"reservieren",de:"reservieren",en:"to reserve / book",cat:"Survival",
+ pres:["reserviere","reservierst","reserviert","reservieren","reserviert","reservieren"],
+ p1:{de:"Ich reserviere einen Tisch.",en:"I reserve a table."}, p2:{de:"Du reservierst ein Zimmer.",en:"You book a room."},
+ q:{de:"Reservierst du den Tisch?",en:"Are you booking the table?"},
+ perf:{de:"Ich habe einen Tisch reserviert.",en:"I reserved a table."}},
+{id:"bestellen",de:"bestellen",en:"to order (food)",cat:"Survival",
+ pres:["bestelle","bestellst","bestellt","bestellen","bestellt","bestellen"],
+ p1:{de:"Ich bestelle eine Pizza.",en:"I order a pizza."}, p2:{de:"Du bestellst einen Kaffee.",en:"You order a coffee."},
+ q:{de:"Was bestellst du?",en:"What are you ordering?"},
+ perf:{de:"Ich habe das Essen bestellt.",en:"I ordered the food."}},
+{id:"empfehlen",de:"empfehlen",en:"to recommend",cat:"Survival",
+ pres:["empfehle","empfiehlst","empfiehlt","empfehlen","empfehlt","empfehlen"],
+ p1:{de:"Ich empfehle dieses Restaurant.",en:"I recommend this restaurant."}, p2:{de:"Du empfiehlst mir ein Buch.",en:"You recommend a book to me."},
+ q:{de:"Was empfiehlst du?",en:"What do you recommend?"},
+ perf:{de:"Ich habe ihm das Hotel empfohlen.",en:"I recommended the hotel to him."}},
+{id:"passen",de:"passen",en:"to fit / suit",cat:"Survival",
+ pres:["passe","passt","passt","passen","passt","passen"],
+ p1:{de:"Die Jacke passt mir gut.",en:"The jacket fits me well."}, p2:{de:"Der Termin passt dir gut.",en:"The appointment suits you well."},
+ q:{de:"Passt dir der Termin?",en:"Does the appointment suit you?"},
+ perf:{de:"Die Jacke hat mir gut gepasst.",en:"The jacket fit me well."}},
+{id:"gefallen",de:"gefallen",en:"to please / like",cat:"Survival",
+ pres:["gefalle","gefällst","gefällt","gefallen","gefallt","gefallen"],
+ p1:{de:"Das Kleid gefällt mir.",en:"I like the dress."}, p2:{de:"Die Stadt gefällt dir bestimmt.",en:"You'll definitely like the city."},
+ q:{de:"Gefällt dir das?",en:"Do you like that?"},
+ perf:{de:"Das Konzert hat mir gut gefallen.",en:"I liked the concert."}},
+{id:"funktionieren",de:"funktionieren",en:"to function / work",cat:"Survival",
+ pres:["funktioniere","funktionierst","funktioniert","funktionieren","funktioniert","funktionieren"],
+ p1:{de:"Die App funktioniert gut.",en:"The app works well."}, p2:{de:"Der Plan funktioniert nicht.",en:"The plan doesn't work."},
+ q:{de:"Funktioniert das WLAN?",en:"Does the Wi-Fi work?"},
+ perf:{de:"Das Gerät hat nicht funktioniert.",en:"The device didn't work."}},
+{id:"reparieren",de:"reparieren",en:"to repair",cat:"Survival",
+ pres:["repariere","reparierst","repariert","reparieren","repariert","reparieren"],
+ p1:{de:"Ich repariere das Fahrrad.",en:"I repair the bicycle."}, p2:{de:"Du reparierst den Computer.",en:"You repair the computer."},
+ q:{de:"Reparierst du das Auto?",en:"Are you fixing the car?"},
+ perf:{de:"Ich habe das Handy repariert.",en:"I repaired the phone."}},
+{id:"verlieren",de:"verlieren",en:"to lose",cat:"Survival",
+ pres:["verliere","verlierst","verliert","verlieren","verliert","verlieren"],
+ p1:{de:"Ich verliere meine Geduld.",en:"I'm losing my patience."}, p2:{de:"Du verlierst dein Geld.",en:"You're losing your money."},
+ q:{de:"Verlierst du oft Sachen?",en:"Do you often lose things?"},
+ perf:{de:"Ich habe meinen Schlüssel verloren.",en:"I lost my key."}},
+{id:"heissen",de:"heißen",en:"to be called / named",cat:"Everyday extras",
+ pres:["heiße","heißt","heißt","heißen","heißt","heißen"],
+ p1:{de:"Ich heiße Kuk.",en:"My name is Kuk."}, p2:{de:"Du heißt Anna.",en:"Your name is Anna."},
+ q:{de:"Wie heißt du?",en:"What's your name?"},
+ perf:{de:"Er hat früher anders geheißen.",en:"He used to have a different name."}},
+{id:"stehen",de:"stehen",en:"to stand",cat:"Everyday extras",
+ pres:["stehe","stehst","steht","stehen","steht","stehen"],
+ p1:{de:"Ich stehe an der Ecke.",en:"I stand at the corner."}, p2:{de:"Du stehst vor der Tür.",en:"You stand in front of the door."},
+ q:{de:"Wo stehst du?",en:"Where are you standing?"},
+ perf:{de:"Ich habe lange gestanden.",en:"I stood for a long time."}}
+];
+
+let currentIndex = 0;
+let flipped = false;
+
+const cardEl = document.getElementById("card");
+const faceFront = document.getElementById("faceFront");
+const faceBack = document.getElementById("faceBack");
+const stage = document.getElementById("stage");
+const flipTip = document.getElementById("flipTip");
+const progressFill = document.getElementById("progressFill");
+function tableRows(forms){
+  return PRONOUNS.map((p,i) => `<tr><td class="pron">${p}</td><td class="form">${forms[i]}</td></tr>`).join("");
+}
+
+function renderCard(){
+    const v = VERBS[currentIndex];
+  flipped = false;
+  cardEl.classList.remove("flipped");
+  flipTip.textContent = "Tap the card to reveal the meaning";
+  stage.innerHTML = "";
+  stage.appendChild(cardEl);
+
+  faceFront.innerHTML = `
+    <div class="tag">${v.cat}</div>
+    <p class="de-word">${v.de}</p>
+    <div class="hint">— what does this mean? —</div>
+  `;
+
+  const perfBlock = v.perf
+    ? `<div class="section-label perf">Perfekt</div>
+       <p class="sentence"><span class="de">${v.perf.de}</span> <span class="en">${v.perf.en}</span></p>`
+    : `<div class="section-label perf">Perfekt</div>
+       <p class="perf-note">${v.perfNote}</p>`;
+
+  faceBack.innerHTML = `
+    <div class="back-header">
+      <p class="back-title">${v.de} <span class="eq">=</span> <span class="en-meaning">${v.en}</span></p>
+    </div>
+    <div class="section-label">Present tense</div>
+    <table class="conj-table">${tableRows(v.pres)}</table>
+    <div class="section-label">Present tense sentences</div>
+    <p class="sentence"><span class="de">${v.p1.de}</span> <span class="en">${v.p1.en}</span></p>
+    <p class="sentence"><span class="de">${v.p2.de}</span> <span class="en">${v.p2.en}</span></p>
+    <div class="section-label q">Question</div>
+    <p class="sentence"><span class="de">${v.q.de}</span> <span class="en">${v.q.en}</span></p>
+    ${perfBlock}
+  `;
+
+  document.getElementById("counter").textContent = `${currentIndex+1} / ${VERBS.length}`;
+  progressFill.style.width = ((currentIndex+1)/VERBS.length*100) + "%";
+  document.getElementById("btnPrev").disabled = currentIndex === 0;
+  document.getElementById("btnNext").disabled = currentIndex === VERBS.length - 1;
+  buildList();
+}
+
+function flipCard(){
+  flipped = !flipped;
+  cardEl.classList.toggle("flipped", flipped);
+  flipTip.textContent = flipped ? "Tap to turn back" : "Tap the card to reveal the meaning";
+}
+cardEl.addEventListener("click", flipCard);
+function go(i){ if(i>=0 && i<VERBS.length){ currentIndex=i; renderCard(); } }
+document.getElementById("btnPrev").onclick = () => go(currentIndex-1);
+document.getElementById("btnNext").onclick = () => go(currentIndex+1);
+
+const panel=document.getElementById('wordPanel'), listBtn=document.getElementById('listBtn');
+function setPanel(open){
+  panel.classList.toggle('open',open); listBtn.textContent=open?'Close':'All words'; listBtn.setAttribute('aria-expanded',open);
+  if(open) panel.querySelector('.current')?.scrollIntoView({block:'nearest'});
+}
+listBtn.onclick=()=>setPanel(!panel.classList.contains('open'));
+function buildList(){
+  panel.innerHTML='';
+  VERBS.forEach((x,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML=`${x.de}<small>${x.en}</small>`;
+    if(i===currentIndex) b.className='current';
+    b.onclick=()=>{ go(i); setPanel(false); };
+    panel.appendChild(b);
+  });
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') document.getElementById('btnNext').click();
+  if(e.key==='ArrowLeft') document.getElementById('btnPrev').click();
+  if(e.key==='Escape') setPanel(false);
+});
+
+renderCard();
+</script>
+</body>
+</html>
