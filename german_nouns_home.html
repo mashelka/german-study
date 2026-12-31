@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Noun Drills — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #16332B; --bg-deep: #10241E; --card: #F3EFE4; --ink: #1C2A22;
+    --ink-soft: #56645B; --amber: #D4A24C; --amber-deep: #B8863A;
+    --sage: #7C9885; --rust: #B5654A; --blue: #4A6FA5;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; height:100%;
+    background: radial-gradient(circle at 20% 0%, #1C4136 0%, var(--bg) 45%, var(--bg-deep) 100%);
+    font-family:'Inter', system-ui, sans-serif; color: var(--card); overflow-x:hidden;
+  }
+  .wrap{ min-height:100%; display:flex; flex-direction:column; align-items:center; padding:28px 16px 40px; }
+  .header{ width:100%; max-width:460px; display:flex; flex-direction:column; gap:4px; margin-bottom:22px; }
+  .eyebrow-row{ display:flex; justify-content:space-between; align-items:baseline; }
+  h1{ font-family:'Fraunces', serif; font-weight:600; font-style:italic; font-size:26px; margin:0; color:#F6F2E7; }
+  .reset-btn{ background:none; border:none; color:rgba(243,239,228,0.5); font-size:12px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; padding:4px; }
+  .reset-btn:hover{ color:rgba(243,239,228,0.85); }
+  .set-label{ font-size:12px; color:rgba(243,239,228,0.55); margin-top:2px; margin-bottom:2px; }
+  .stats{ display:flex; gap:16px; font-size:13px; color:rgba(243,239,228,0.65); margin-top:2px; }
+  .stats b{ color:#F6F2E7; font-weight:600; }
+  .progress-track{ width:100%; max-width:460px; height:5px; border-radius:3px; background:rgba(243,239,228,0.12); overflow:hidden; margin-bottom:26px; }
+  .progress-fill{ height:100%; background:linear-gradient(90deg, var(--sage), var(--amber)); width:0%; transition:width 0.35s ease; }
+
+  .gender-key{ display:flex; gap:14px; font-size:11.5px; color:rgba(243,239,228,0.55); margin-bottom:18px; flex-wrap:wrap; }
+  .gender-key span{ display:inline-flex; align-items:center; gap:5px; }
+  .dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .dot.der{ background:var(--blue); } .dot.die{ background:var(--rust); } .dot.das{ background:var(--sage); }
+
+  .stage{ width:100%; max-width:440px; perspective:1600px; min-height:420px; }
+  .card{ position:relative; width:100%; height:420px; transform-style:preserve-3d; transition:transform 0.5s cubic-bezier(.4,.2,.2,1); cursor:pointer; }
+  .card.flipped{ transform: rotateY(180deg); }
+  .face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:10px;
+    background: var(--card); box-shadow: 0 18px 40px -14px rgba(0,0,0,0.55), 0 2px 0 rgba(0,0,0,0.06);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:28px 26px; text-align:center; overflow:hidden;
+  }
+  .face-back{ transform: rotateY(180deg); justify-content:flex-start; align-items:stretch; text-align:left; overflow-y:auto; padding:22px 24px; }
+  .face-back::-webkit-scrollbar{ width:5px; }
+  .face-back::-webkit-scrollbar-thumb{ background:rgba(28,42,34,0.18); border-radius:3px; }
+
+  .tag{
+    font-size:11px; letter-spacing:0.02em; color:var(--ink-soft);
+    background:rgba(124,152,133,0.16); border:1px solid rgba(124,152,133,0.35);
+    padding:3px 10px; border-radius:20px; margin-bottom:18px; align-self:center;
+  }
+  .card-emoji{ font-size:64px; line-height:1; margin-bottom:14px; }
+  .de-word{ font-family:'Fraunces', serif; font-weight:600; font-size:40px; color:var(--ink); line-height:1.15; margin:0; }
+  .hint{ margin-top:16px; font-size:12px; color:var(--ink-soft); }
+  .back-emoji{ font-size:44px; line-height:1; margin-bottom:6px; }
+
+  .back-header{ text-align:center; margin-bottom:14px; flex-shrink:0; }
+  .article-word{ font-family:'Fraunces', serif; font-weight:600; font-size:28px; margin:0; }
+  .article-word .art{ font-style:italic; }
+  .article-word.der .art, .article-word.der .noun{ color:var(--blue); }
+  .article-word.die .art, .article-word.die .noun{ color:var(--rust); }
+  .article-word.das .art, .article-word.das .noun{ color:var(--sage); }
+  .article-word .noun{ color:var(--ink); }
+  .en-meaning{ font-family:'Inter', sans-serif; font-weight:600; font-size:16px; color:var(--amber-deep); margin-top:4px; }
+
+  .section-label{
+    font-size:11px; font-weight:600; color:#fff; background:var(--sage);
+    display:inline-block; padding:3px 9px; border-radius:5px; margin:10px 0 6px;
+  }
+  .section-label.sentence-label{ background: var(--rust); }
+  .plural-line{ font-size:14px; color:var(--ink); margin:0 0 4px; }
+  .plural-line b{ color: var(--ink-soft); font-weight:600; }
+  .sentence{ font-size:14px; line-height:1.55; margin:0; color:var(--ink); }
+  .sentence .de{ font-weight:600; }
+  .sentence .en{ color:var(--ink-soft); }
+
+  .rate-row{
+    width:100%; max-width:440px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:22px;
+    opacity:0; transform:translateY(6px); transition:opacity 0.25s ease, transform 0.25s ease; pointer-events:none;
+  }
+  .rate-row.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  .rate-btn{
+    border:none; border-radius:8px; padding:12px 4px; font-weight:600; font-size:13px; cursor:pointer; color:#1C2A22;
+    display:flex; flex-direction:column; gap:2px; align-items:center; transition:transform 0.12s ease, filter 0.12s ease;
+  }
+  .rate-btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+  .rate-btn:active{ transform:translateY(0); filter:brightness(0.95); }
+  .rate-btn small{ font-weight:500; font-size:10.5px; opacity:0.75; }
+  .rate-again{ background:#E3B2A0; } .rate-hard{ background:#EAD1A0; }
+  .rate-good{ background:#BFD8B8; } .rate-easy{ background:#9FCBB8; }
+
+  .flip-tip{ margin-top:18px; font-size:12.5px; color:rgba(243,239,228,0.45); text-align:center; }
+
+  .empty-state{
+    width:100%; max-width:440px; min-height:420px; border-radius:10px; background:rgba(243,239,228,0.06);
+    border:1px dashed rgba(243,239,228,0.25); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:30px; color:rgba(243,239,228,0.75);
+  }
+  .empty-state h2{ font-family:'Fraunces', serif; font-weight:600; font-size:22px; margin:0 0 8px; color:#F6F2E7; }
+  .empty-state p{ font-size:13.5px; line-height:1.5; color:rgba(243,239,228,0.6); margin:0; }
+  .empty-state button{
+    margin-top:18px; background:var(--amber); border:none; color:#1C2A22; font-weight:600; font-size:13.5px;
+    padding:10px 20px; border-radius:8px; cursor:pointer;
+  }
+
+  @media (max-width:460px){
+    .de-word{ font-size:32px; }
+    .card, .stage, .empty-state{ height:440px; min-height:440px; }
+  }
+</style>
+<style>
+.wrap{padding-top:64px !important}
+#homeBtn{position:fixed;top:12px;left:12px;z-index:10;font:600 13px system-ui,sans-serif;background:#F3EFE4;color:#1C2A22;border:1px solid #1C2A22;border-radius:8px;padding:9px 14px;text-decoration:none}
+#listBtn{position:fixed;top:12px;right:12px;z-index:30;font:600 13px system-ui,sans-serif;background:#F3EFE4;color:#1C2A22;border:1px solid #1C2A22;border-radius:8px;padding:9px 14px;cursor:pointer}
+#wordPanel{position:fixed;top:0;right:0;bottom:0;width:min(300px,85vw);overflow-y:auto;background:#F3EFE4;color:#1C2A22;box-shadow:-8px 0 30px rgba(0,0,0,.45);padding:60px 10px 20px;z-index:20;display:none;font-family:system-ui,sans-serif;text-align:left}
+#wordPanel.open{display:block}
+#wordPanel button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(28,42,34,.12);padding:9px 8px;cursor:pointer;color:#1C2A22;font:600 14px system-ui,sans-serif}
+#wordPanel button small{display:block;font-weight:400;font-size:12px;color:#56645B}
+#wordPanel button.current{background:#D4A24C}
+#wordPanel button.current small{color:#1C2A22}
+.plain-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:16px}
+.plain-nav button{font:600 14px system-ui,sans-serif;background:#F3EFE4;color:#1C2A22;border:1px solid #1C2A22;border-radius:10px;padding:10px 20px;cursor:pointer}
+.plain-nav button:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<a id="homeBtn" href="index.html">Home</a>
+<button id="listBtn" aria-expanded="false">All words</button>
+<nav id="wordPanel" aria-label="All words"></nav>
+
+<div class="wrap">
+  <div class="header">
+    <div class="eyebrow-row">
+      <h1>German Noun Drills</h1>
+    </div>
+    <div class="set-label">Home · der Haus, die Wohnung...</div>
+    </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="gender-key">
+    <span><span class="dot der"></span>der (masculine)</span>
+    <span><span class="dot die"></span>die (feminine)</span>
+    <span><span class="dot das"></span>das (neuter)</span>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="card" id="card">
+      <div class="face face-front" id="faceFront"></div>
+      <div class="face face-back" id="faceBack"></div>
+    </div>
+  </div>
+
+  <div class="plain-nav">
+    <button id="btnPrev">Previous</button><span id="counter"></span><button id="btnNext">Next</button>
+  </div>
+
+  <div class="flip-tip" id="flipTip">Tap the card to reveal the article, plural & meaning</div>
+</div>
+
+<script>
+const NOUNS = [{"id": "haus", "de": "Haus", "gender": "das", "plural": "Häuser", "en": "house", "sentence": {"de": "Das Haus ist sehr groß.", "en": "The house is very big."}, "emoji": "🏠"}, {"id": "wohnung", "de": "Wohnung", "gender": "die", "plural": "Wohnungen", "en": "apartment", "sentence": {"de": "Ich wohne in einer kleinen Wohnung.", "en": "I live in a small apartment."}, "emoji": "🏢"}, {"id": "zimmer", "de": "Zimmer", "gender": "das", "plural": "Zimmer", "en": "room", "sentence": {"de": "Mein Zimmer ist im ersten Stock.", "en": "My room is on the first floor."}, "emoji": "🚪"}, {"id": "kueche", "de": "Küche", "gender": "die", "plural": "Küchen", "en": "kitchen", "sentence": {"de": "Wir kochen in der Küche.", "en": "We cook in the kitchen."}, "emoji": "🍳"}, {"id": "schlafzimmer", "de": "Schlafzimmer", "gender": "das", "plural": "Schlafzimmer", "en": "bedroom", "sentence": {"de": "Das Schlafzimmer ist ruhig.", "en": "The bedroom is quiet."}, "emoji": "🛏️"}, {"id": "badezimmer", "de": "Badezimmer", "gender": "das", "plural": "Badezimmer", "en": "bathroom", "sentence": {"de": "Das Badezimmer ist neben der Küche.", "en": "The bathroom is next to the kitchen."}, "emoji": "🛁"}, {"id": "wohnzimmer", "de": "Wohnzimmer", "gender": "das", "plural": "Wohnzimmer", "en": "living room", "sentence": {"de": "Wir sitzen im Wohnzimmer.", "en": "We sit in the living room."}, "emoji": "🛋️"}, {"id": "tisch", "de": "Tisch", "gender": "der", "plural": "Tische", "en": "table", "sentence": {"de": "Der Tisch steht in der Ecke.", "en": "The table stands in the corner."}, "emoji": "🍽️"}, {"id": "stuhl", "de": "Stuhl", "gender": "der", "plural": "Stühle", "en": "chair", "sentence": {"de": "Der Stuhl ist bequem.", "en": "The chair is comfortable."}, "emoji": "🪑"}, {"id": "bett", "de": "Bett", "gender": "das", "plural": "Betten", "en": "bed", "sentence": {"de": "Ich liege im Bett.", "en": "I lie in bed."}, "emoji": "🛏️"}, {"id": "schrank", "de": "Schrank", "gender": "der", "plural": "Schränke", "en": "closet / cupboard", "sentence": {"de": "Die Kleider sind im Schrank.", "en": "The clothes are in the closet."}, "emoji": "🗄️"}, {"id": "fenster", "de": "Fenster", "gender": "das", "plural": "Fenster", "en": "window", "sentence": {"de": "Das Fenster ist offen.", "en": "The window is open."}, "emoji": "🪟"}, {"id": "tuer", "de": "Tür", "gender": "die", "plural": "Türen", "en": "door", "sentence": {"de": "Bitte schließ die Tür.", "en": "Please close the door."}, "emoji": "🚪"}, {"id": "boden", "de": "Boden", "gender": "der", "plural": "Böden", "en": "floor", "sentence": {"de": "Der Boden ist sauber.", "en": "The floor is clean."}, "emoji": "🧱"}, {"id": "wand", "de": "Wand", "gender": "die", "plural": "Wände", "en": "wall", "sentence": {"de": "Ein Bild hängt an der Wand.", "en": "A picture hangs on the wall."}, "emoji": "🖼️"}, {"id": "dach", "de": "Dach", "gender": "das", "plural": "Dächer", "en": "roof", "sentence": {"de": "Das Dach ist rot.", "en": "The roof is red."}, "emoji": "🏠"}, {"id": "garten", "de": "Garten", "gender": "der", "plural": "Gärten", "en": "garden", "sentence": {"de": "Wir haben einen schönen Garten.", "en": "We have a beautiful garden."}, "emoji": "🌳"}, {"id": "lampe", "de": "Lampe", "gender": "die", "plural": "Lampen", "en": "lamp", "sentence": {"de": "Die Lampe ist zu hell.", "en": "The lamp is too bright."}, "emoji": "💡"}, {"id": "spiegel", "de": "Spiegel", "gender": "der", "plural": "Spiegel", "en": "mirror", "sentence": {"de": "Ich schaue in den Spiegel.", "en": "I look in the mirror."}, "emoji": "🪞"}, {"id": "schluessel", "de": "Schlüssel", "gender": "der", "plural": "Schlüssel", "en": "key", "sentence": {"de": "Wo ist mein Schlüssel?", "en": "Where is my key?"}, "emoji": "🔑"}];
+
+let currentIndex = 0;
+let flipped = false;
+
+const cardEl = document.getElementById("card");
+const faceFront = document.getElementById("faceFront");
+const faceBack = document.getElementById("faceBack");
+const stage = document.getElementById("stage");
+const flipTip = document.getElementById("flipTip");
+const progressFill = document.getElementById("progressFill");
+function pluralLine(n){
+  if(n.plural === "meist Singular") return "Plural: <i>meist Singular (usually singular-only)</i>";
+  if(n.plural === "nur Plural") return "Plural: <i>nur Plural (plural-only word)</i>";
+  const artPlural = n.gender === "der/die" ? "die" : "die";
+  return `Plural: <b>${artPlural} ${n.plural}</b>`;
+}
+
+function renderCard(){
+    const n = NOUNS[currentIndex];
+  flipped = false;
+  cardEl.classList.remove("flipped");
+  flipTip.textContent = "Tap the card to reveal the article, plural & meaning";
+  stage.innerHTML = "";
+  stage.appendChild(cardEl);
+
+  faceFront.innerHTML = `
+    <div class="tag">Home · der Haus, die Wohnung...</div>
+    <div class="card-emoji">${n.emoji}</div>
+    <p class="de-word">${n.de}</p>
+    <div class="hint">— der, die, or das? —</div>
+  `;
+
+  const genderClass = n.gender === "der/die" ? "der" : n.gender;
+
+  faceBack.innerHTML = `
+    <div class="back-header">
+      <div class="back-emoji">${n.emoji}</div>
+      <p class="article-word ${genderClass}"><span class="art">${n.gender}</span> <span class="noun">${n.de}</span></p>
+      <p class="en-meaning">${n.en}</p>
+    </div>
+    <p class="plural-line">${pluralLine(n)}</p>
+    <div class="section-label sentence-label">Example</div>
+    <p class="sentence"><span class="de">${n.sentence.de}</span> <span class="en">${n.sentence.en}</span></p>
+  `;
+
+  document.getElementById("counter").textContent = `${currentIndex+1} / ${NOUNS.length}`;
+  progressFill.style.width = ((currentIndex+1)/NOUNS.length*100) + "%";
+  document.getElementById("btnPrev").disabled = currentIndex === 0;
+  document.getElementById("btnNext").disabled = currentIndex === NOUNS.length - 1;
+  buildList();
+}
+
+function flipCard(){
+  flipped = !flipped;
+  cardEl.classList.toggle("flipped", flipped);
+  flipTip.textContent = flipped ? "Tap to turn back" : "Tap the card to reveal the article, plural & meaning";
+}
+cardEl.addEventListener("click", flipCard);
+function go(i){ if(i>=0 && i<NOUNS.length){ currentIndex=i; renderCard(); } }
+document.getElementById("btnPrev").onclick = () => go(currentIndex-1);
+document.getElementById("btnNext").onclick = () => go(currentIndex+1);
+
+const panel=document.getElementById('wordPanel'), listBtn=document.getElementById('listBtn');
+function setPanel(open){
+  panel.classList.toggle('open',open); listBtn.textContent=open?'Close':'All words'; listBtn.setAttribute('aria-expanded',open);
+  if(open) panel.querySelector('.current')?.scrollIntoView({block:'nearest'});
+}
+listBtn.onclick=()=>setPanel(!panel.classList.contains('open'));
+function buildList(){
+  panel.innerHTML='';
+  NOUNS.forEach((x,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML=`${x.gender} ${x.de}<small>${x.en}</small>`;
+    if(i===currentIndex) b.className='current';
+    b.onclick=()=>{ go(i); setPanel(false); };
+    panel.appendChild(b);
+  });
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') document.getElementById('btnNext').click();
+  if(e.key==='ArrowLeft') document.getElementById('btnPrev').click();
+  if(e.key==='Escape') setPanel(false);
+});
+
+renderCard();
+</script>
+</body>
+</html>

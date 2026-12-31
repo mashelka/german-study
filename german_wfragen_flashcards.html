@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W-Fragen — German Question Words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #16332B; --bg-deep: #10241E; --card: #F3EFE4; --ink: #1C2A22;
+    --ink-soft: #56645B; --amber: #D4A24C; --amber-deep: #B8863A;
+    --sage: #7C9885; --rust: #B5654A; --blue: #4A6FA5;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0;
+    background: radial-gradient(circle at 20% 0%, #1C4136 0%, var(--bg) 45%, var(--bg-deep) 100%);
+    font-family:'Inter', system-ui, sans-serif; color:#F3EFE4; min-height:100%;
+  }
+  .wrap{ max-width:640px; margin:0 auto; padding:32px 20px 70px; }
+  a.back{ color:rgba(243,239,228,0.55); font-size:12.5px; text-decoration:none; }
+  a.back:hover{ color:#F3EFE4; }
+  header{ text-align:center; margin:20px 0 26px; }
+  h1{ font-family:'Fraunces', serif; font-weight:600; font-style:italic; font-size:30px; margin:0 0 6px; color:#F6F2E7; }
+  .lead{ font-size:13.5px; color:rgba(243,239,228,0.6); max-width:480px; margin:0 auto; line-height:1.6; }
+
+  .filters{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:22px; }
+  .filter-btn{
+    font-family:'Inter'; font-size:11.5px; font-weight:600; padding:7px 13px; border-radius:20px;
+    border:1px solid rgba(243,239,228,0.25); background:transparent; color:rgba(243,239,228,0.7);
+    cursor:pointer; transition:all 0.15s ease;
+  }
+  .filter-btn.active{ background:var(--amber); color:#20140A; border-color:var(--amber); }
+
+  .progress-row{ display:flex; align-items:center; gap:10px; margin-bottom:20px; font-size:11.5px; color:rgba(243,239,228,0.55); }
+  .progress-track{ flex:1; height:5px; border-radius:4px; background:rgba(243,239,228,0.12); overflow:hidden; }
+  .progress-fill{ height:100%; background:var(--amber); width:0%; transition:width 0.3s ease; }
+
+  .card-stage{ display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .flip-card{
+    width:100%; max-width:460px; height:420px; perspective:1400px; cursor:pointer;
+  }
+  .flip-inner{
+    position:relative; width:100%; height:100%; transition:transform 0.5s; transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner{ transform:rotateY(180deg); }
+  .face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:16px;
+    background:var(--card); color:var(--ink); box-shadow:0 14px 30px -12px rgba(0,0,0,0.55);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:26px; text-align:center;
+  }
+  .face.back{
+    transform:rotateY(180deg);
+    justify-content:flex-start; align-items:stretch; text-align:left; padding:20px 22px;
+  }
+  .cat-badge{
+    position:absolute; top:14px; left:14px; font-size:10px; font-weight:700; letter-spacing:0.03em;
+    padding:3px 9px; border-radius:20px;
+  }
+  .cat-badge.person{ background:rgba(74,111,165,0.15); color:var(--blue); border:1px solid rgba(74,111,165,0.4); }
+  .cat-badge.place{ background:rgba(124,152,133,0.18); color:var(--sage); border:1px solid rgba(124,152,133,0.4); }
+  .cat-badge.time{ background:rgba(181,101,74,0.15); color:var(--rust); border:1px solid rgba(181,101,74,0.4); }
+  .cat-badge.thing{ background:rgba(212,162,76,0.18); color:var(--amber-deep); border:1px solid rgba(212,162,76,0.45); }
+
+  .word{ font-family:'Fraunces', serif; font-weight:600; font-size:34px; margin:6px 0 10px; }
+  .meaning-front{ font-size:14px; color:var(--ink-soft); }
+  .hint{ position:absolute; bottom:12px; left:0; right:0; text-align:center; font-size:10.5px; color:rgba(28,42,34,0.4); }
+
+  .back-header{ margin:22px 0 10px; text-align:center; }
+  .back-word{ font-family:'Fraunces', serif; font-weight:600; font-size:20px; margin:0; }
+  .back-meaning{ font-family:'Fraunces', serif; font-weight:500; font-style:italic; font-size:13.5px; color:var(--blue); margin:2px 0 0; }
+  .sentence-list{ flex:1; overflow-y:auto; margin-top:8px; padding-right:4px; }
+  .sentence-item{ padding:7px 0; border-bottom:1px solid rgba(28,42,34,0.08); }
+  .sentence-item:last-child{ border-bottom:none; }
+  .de{ font-size:13.5px; font-weight:600; color:var(--ink); }
+  .en{ font-size:11.5px; color:var(--ink-soft); margin-top:1px; }
+
+  .actions{ display:flex; gap:10px; margin-top:4px; }
+  .act-btn{
+    font-family:'Inter'; font-size:12.5px; font-weight:600; padding:9px 18px; border-radius:10px;
+    border:none; cursor:pointer; transition:transform 0.12s ease;
+  }
+  .act-btn:active{ transform:scale(0.96); }
+  .act-btn.again{ background:rgba(181,101,74,0.2); color:#E8B39F; border:1px solid rgba(181,101,74,0.5); }
+  .act-btn.know{ background:rgba(124,152,133,0.25); color:#CFE3D4; border:1px solid rgba(124,152,133,0.55); }
+  .nav-row{ display:flex; gap:16px; align-items:center; margin-top:6px; }
+  .nav-btn{ background:none; border:none; color:rgba(243,239,228,0.5); font-size:12px; cursor:pointer; }
+  .nav-btn:hover{ color:#F3EFE4; }
+
+  .done-msg{ text-align:center; font-size:13.5px; color:rgba(243,239,228,0.7); margin-top:10px; }
+  .reset-link{ background:none; border:none; color:var(--amber); font-size:11.5px; cursor:pointer; text-decoration:underline; margin-top:6px; }
+
+  footer{ margin-top:46px; text-align:center; font-size:11px; color:rgba(243,239,228,0.35); }
+</style>
+<style>
+.wrap{padding-top:64px !important}
+#homeBtn{position:fixed;top:12px;left:12px;z-index:10;font:600 13px system-ui,sans-serif;background:#F3EFE4;color:#1C2A22;border:1px solid #1C2A22;border-radius:8px;padding:9px 14px;text-decoration:none}
+#listBtn{position:fixed;top:12px;right:12px;z-index:30;font:600 13px system-ui,sans-serif;background:#F3EFE4;color:#1C2A22;border:1px solid #1C2A22;border-radius:8px;padding:9px 14px;cursor:pointer}
+#wordPanel{position:fixed;top:0;right:0;bottom:0;width:min(300px,85vw);overflow-y:auto;background:#F3EFE4;color:#1C2A22;box-shadow:-8px 0 30px rgba(0,0,0,.45);padding:60px 10px 20px;z-index:20;display:none;font-family:system-ui,sans-serif;text-align:left}
+#wordPanel.open{display:block}
+#wordPanel button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(28,42,34,.12);padding:9px 8px;cursor:pointer;color:#1C2A22;font:600 14px system-ui,sans-serif}
+#wordPanel button small{display:block;font-weight:400;font-size:12px;color:#56645B}
+#wordPanel button.current{background:#D4A24C}
+#wordPanel button.current small{color:#1C2A22}
+.plain-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:16px}
+.plain-nav button{font:600 14px system-ui,sans-serif;background:#F3EFE4;color:#1C2A22;border:1px solid #1C2A22;border-radius:10px;padding:10px 20px;cursor:pointer}
+.plain-nav button:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<a id="homeBtn" href="index.html">Home</a>
+<button id="listBtn" aria-expanded="false">All words</button>
+<nav id="wordPanel" aria-label="All words"></nav>
+
+<div class="wrap">
+  <header>
+    <h1>W-Fragen</h1>
+    <p class="lead">The 15 German question words, grouped by family — each with 5–10 example sentences so you learn the sentence patterns, not just the word. Tap a card to flip it.</p>
+  </header>
+
+  <div class="filters" id="filters"></div>
+
+  <div class="card-stage">
+    <div class="flip-card" id="flipCard">
+      <div class="flip-inner" id="flipInner">
+        <div class="face front">
+          <span class="cat-badge" id="badgeFront"></span>
+          <div class="word" id="wordFront"></div>
+          <div class="meaning-front" id="meaningFront"></div>
+          <span class="hint">tap to see example sentences</span>
+        </div>
+        <div class="face back">
+          <span class="cat-badge" id="badgeBack"></span>
+          <div class="back-header">
+            <p class="back-word" id="wordBack"></p>
+            <p class="back-meaning" id="meaningBack"></p>
+          </div>
+          <div class="sentence-list" id="sentenceList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="plain-nav">
+      <button id="btnPrev">Previous</button><span id="counter"></span><button id="btnNext">Next</button>
+    </div>
+
+    <div class="done-msg" id="doneMsg" style="display:none;"></div>
+  </div>
+
+  <footer>Built for personal study</footer>
+</div>
+
+<script>
+const DATA = [
+  { id:'wer', cat:'person', word:'wer', meaning:'who (subject)', sentences:[
+    ['Wer ist das?','Who is that?'],
+    ['Wer kommt heute?','Who is coming today?'],
+    ['Wer hat das gemacht?','Who did that?'],
+    ['Wer möchte Kaffee?','Who would like coffee?'],
+    ['Wer spielt Fußball?','Who plays soccer?'],
+    ['Wer ruft an?','Who is calling?'],
+  ]},
+  { id:'wen', cat:'person', word:'wen', meaning:'whom (accusative)', sentences:[
+    ['Wen siehst du?','Whom do you see?'],
+    ['Wen liebst du?','Whom do you love?'],
+    ['Wen hast du eingeladen?','Whom did you invite?'],
+    ['Wen suchst du?','Whom are you looking for?'],
+    ['Wen kennst du hier?','Whom do you know here?'],
+    ['Wen meinst du?','Who(m) do you mean?'],
+  ]},
+  { id:'wem', cat:'person', word:'wem', meaning:'to whom (dative)', sentences:[
+    ['Wem gehört das Buch?','Whose book is that?'],
+    ['Wem hilfst du?','Whom are you helping?'],
+    ['Wem schreibst du?','To whom are you writing?'],
+    ['Wem gibst du das Geschenk?','To whom are you giving the gift?'],
+    ['Wem gefällt der Film?','Who likes the movie?'],
+    ['Wem vertraust du?','Whom do you trust?'],
+  ]},
+  { id:'wessen', cat:'person', word:'wessen', meaning:'whose', sentences:[
+    ['Wessen Auto ist das?','Whose car is that?'],
+    ['Wessen Tasche ist das?','Whose bag is that?'],
+    ['Wessen Idee war das?','Whose idea was that?'],
+    ['Wessen Handy klingelt?','Whose phone is ringing?'],
+    ['Wessen Schuld ist es?','Whose fault is it?'],
+  ]},
+
+  { id:'wo', cat:'place', word:'wo', meaning:'where', sentences:[
+    ['Wo wohnst du?','Where do you live?'],
+    ['Wo ist der Bahnhof?','Where is the train station?'],
+    ['Wo arbeitest du?','Where do you work?'],
+    ['Wo warst du gestern?','Where were you yesterday?'],
+    ['Wo treffen wir uns?','Where shall we meet?'],
+    ['Wo kann ich parken?','Where can I park?'],
+  ]},
+  { id:'wohin', cat:'place', word:'wohin', meaning:'where to', sentences:[
+    ['Wohin gehst du?','Where are you going?'],
+    ['Wohin fährt der Bus?','Where does the bus go?'],
+    ['Wohin soll ich das legen?','Where should I put this?'],
+    ['Wohin reist ihr im Sommer?','Where are you traveling to in summer?'],
+    ['Wohin bringst du das Paket?','Where are you taking the package?'],
+  ]},
+  { id:'woher', cat:'place', word:'woher', meaning:'where from', sentences:[
+    ['Woher kommst du?','Where are you from?'],
+    ['Woher weißt du das?','How do you know that?'],
+    ['Woher hast du das Buch?','Where did you get the book from?'],
+    ['Woher kommt dieses Wort?','Where does this word come from?'],
+    ['Woher kennst du ihn?','How do you know him?'],
+  ]},
+
+  { id:'wann', cat:'time', word:'wann', meaning:'when', sentences:[
+    ['Wann beginnt der Film?','When does the movie start?'],
+    ['Wann kommst du nach Hause?','When are you coming home?'],
+    ['Wann hast du Geburtstag?','When is your birthday?'],
+    ['Wann öffnet der Laden?','When does the shop open?'],
+    ['Wann triffst du sie?','When are you meeting her?'],
+    ['Wann warst du zuletzt hier?','When were you last here?'],
+  ]},
+  { id:'warum', cat:'time', word:'warum', meaning:'why', sentences:[
+    ['Warum lernst du Deutsch?','Why are you learning German?'],
+    ['Warum bist du traurig?','Why are you sad?'],
+    ['Warum hast du das gesagt?','Why did you say that?'],
+    ['Warum kommst du zu spät?','Why are you late?'],
+    ['Warum nicht?','Why not?'],
+    ['Warum weinst du?','Why are you crying?'],
+  ]},
+  { id:'wieso', cat:'time', word:'wieso', meaning:'why (casual)', sentences:[
+    ['Wieso nicht?','Why not?'],
+    ['Wieso bist du hier?','Why are you here?'],
+    ['Wieso hast du das gemacht?','Why did you do that?'],
+    ['Wieso fragst du?','Why are you asking?'],
+    ['Wieso denn?','Why though?'],
+  ]},
+  { id:'weshalb', cat:'time', word:'weshalb', meaning:'why (formal)', sentences:[
+    ['Weshalb bist du hier?','Why are you here?'],
+    ['Weshalb hat er gekündigt?','Why did he quit?'],
+    ['Weshalb ist die Straße gesperrt?','Why is the street closed?'],
+    ['Weshalb zweifelst du daran?','Why do you doubt that?'],
+    ['Weshalb sollte ich das tun?','Why should I do that?'],
+  ]},
+
+  { id:'was', cat:'thing', word:'was', meaning:'what', sentences:[
+    ['Was machst du?','What are you doing?'],
+    ['Was ist das?','What is that?'],
+    ['Was möchtest du essen?','What would you like to eat?'],
+    ['Was bedeutet das Wort?','What does the word mean?'],
+    ['Was hast du gesagt?','What did you say?'],
+    ['Was passiert hier?','What is happening here?'],
+  ]},
+  { id:'wie', cat:'thing', word:'wie', meaning:'how', sentences:[
+    ['Wie geht’s?','How are you?'],
+    ['Wie heißt du?','What is your name?'],
+    ['Wie spät ist es?','What time is it?'],
+    ['Wie war der Film?','How was the movie?'],
+    ['Wie funktioniert das?','How does that work?'],
+    ['Wie schreibt man das?','How do you write that?'],
+  ]},
+  { id:'wieviel', cat:'thing', word:'wie viel(e)', meaning:'how much / how many', sentences:[
+    ['Wie viel kostet das?','How much does that cost?'],
+    ['Wie viele Geschwister hast du?','How many siblings do you have?'],
+    ['Wie viel Uhr ist es?','What time is it? (colloquial)'],
+    ['Wie viele Leute kommen?','How many people are coming?'],
+    ['Wie viel Zeit haben wir?','How much time do we have?'],
+    ['Wie viele Sprachen sprichst du?','How many languages do you speak?'],
+  ]},
+  { id:'welche', cat:'thing', word:'welche(r/s)', meaning:'which', sentences:[
+    ['Welches Buch möchtest du?','Which book would you like?'],
+    ['Welcher Tag ist heute?','Which day is today?'],
+    ['Welche Farbe magst du?','Which color do you like?'],
+    ['Welchen Film sollen wir sehen?','Which movie should we watch?'],
+    ['Welche Straße ist das?','Which street is this?'],
+    ['Welches ist dein Lieblingsbuch?','Which is your favorite book?'],
+  ]},
+];
+
+const CAT_LABELS = { all:'All', person:'Person', place:'Place', time:'Time & Reason', thing:'Thing & Manner' };
+
+let activeFilter = 'all';
+let deck = [];
+let idx = 0;
+let flipped = false;
+
+function buildFilters(){
+  const el = document.getElementById('filters');
+  el.innerHTML = '';
+  Object.keys(CAT_LABELS).forEach(key => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (key === activeFilter ? ' active' : '');
+    btn.textContent = CAT_LABELS[key];
+    btn.onclick = () => { activeFilter = key; idx = 0; buildDeck(); buildFilters(); render(); };
+    el.appendChild(btn);
+  });
+}
+
+function buildDeck(){
+  deck = activeFilter === 'all' ? DATA.slice() : DATA.filter(c => c.cat === activeFilter);
+}
+
+function render(){
+  if (deck.length === 0) return;
+  if (idx >= deck.length) idx = 0;
+  const c = deck[idx];
+  flipped = false;
+  document.getElementById('flipCard').classList.remove('flipped');
+
+  document.getElementById('badgeFront').textContent = CAT_LABELS[c.cat];
+  document.getElementById('badgeFront').className = 'cat-badge ' + c.cat;
+  document.getElementById('badgeBack').textContent = CAT_LABELS[c.cat];
+  document.getElementById('badgeBack').className = 'cat-badge ' + c.cat;
+
+  document.getElementById('wordFront').textContent = c.word;
+  document.getElementById('meaningFront').textContent = c.meaning;
+
+  document.getElementById('wordBack').textContent = c.word;
+  document.getElementById('meaningBack').textContent = c.meaning;
+
+  const list = document.getElementById('sentenceList');
+  list.innerHTML = '';
+  c.sentences.forEach(([de, en]) => {
+    const item = document.createElement('div');
+    item.className = 'sentence-item';
+    item.innerHTML = `<div class="de">${de}</div><div class="en">${en}</div>`;
+    list.appendChild(item);
+  });
+
+  document.getElementById('counter').textContent = `${idx+1} / ${deck.length}`;
+  document.getElementById('doneMsg').style.display = 'none';
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === deck.length - 1;
+  buildList();
+}
+
+document.getElementById('flipCard').addEventListener('click', () => {
+  flipped = !flipped;
+  document.getElementById('flipCard').classList.toggle('flipped', flipped);
+});
+
+function goNext(){
+  if (idx < deck.length - 1) { idx++; render(); }
+  else {
+    document.getElementById('doneMsg').style.display = 'block';
+    document.getElementById('doneMsg').textContent = "That's the last card in this set — nice work.";
+  }
+}
+function goPrev(){ if (idx > 0) { idx--; render(); } }
+
+document.getElementById('btnNext').onclick = (e) => { e.stopPropagation(); goNext(); };
+document.getElementById('btnPrev').onclick = (e) => { e.stopPropagation(); goPrev(); };
+
+
+const panel=document.getElementById('wordPanel'), listBtn=document.getElementById('listBtn');
+function setPanel(open){
+  panel.classList.toggle('open',open); listBtn.textContent=open?'Close':'All words'; listBtn.setAttribute('aria-expanded',open);
+  if(open) panel.querySelector('.current')?.scrollIntoView({block:'nearest'});
+}
+listBtn.onclick=()=>setPanel(!panel.classList.contains('open'));
+function buildList(){
+  panel.innerHTML='';
+  deck.forEach((x,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML=`${x.word}<small>${x.meaning}</small>`;
+    if(i===idx) b.className='current';
+    b.onclick=()=>{ idx=i; render(); setPanel(false); };
+    panel.appendChild(b);
+  });
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') document.getElementById('btnNext').click();
+  if(e.key==='ArrowLeft') document.getElementById('btnPrev').click();
+  if(e.key==='Escape') setPanel(false);
+});
+buildFilters();
+buildDeck();
+render();
+</script>
+</body>
+</html>
